@@ -1,0 +1,6 @@
+.env
+.dbt
+.user.yml
+target/
+logs/
+data/
