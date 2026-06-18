@@ -1,0 +1,22 @@
+name: dbt_stadiums
+version: '1.0.0'
+config-version: 2
+ 
+profile: dbt_stadiums
+ 
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+ 
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+ 
+models:
+  dbt_stadiums:
+    staging:
+      +schema: STAGING
+      +materialized: view
+    marts:
+      +schema: MARTS
+      +materialized: table

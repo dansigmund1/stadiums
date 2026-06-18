@@ -1,0 +1,92 @@
+<div class="dashboard">
+    <h1>Sports Stadiums Dashboard</h1>
+
+    <div class="tabs">
+        <button [class.active]="activeTab === 'stadiums'" (click)="setTab('stadiums')">Stadium Locations</button>
+        <button [class.active]="activeTab === 'division'" (click)="setTab('division')">Teams by Division</button>
+        <button [class.active]="activeTab === 'league'" (click)="setTab('league')">Teams by League</button>
+        <button [class.active]="activeTab === 'charts'" (click)="setTab('charts')">Charts</button>
+    </div>
+
+    @if (activeTab === 'stadiums') {
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        @for (col of stadiums[0] | keyvalue; track col.key) {
+                            <th>{{ col.key }}</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (row of stadiums; track row) {
+                        <tr>
+                            @for (col of row | keyvalue; track col.key) {
+                                <td>{{ col.value }}</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @if (activeTab === 'division') {
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        @for (col of teamsByDivision[0] | keyvalue; track col.key) {
+                            <th>{{ col.key }}</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (row of teamsByDivision; track row) {
+                        <tr>
+                            @for (col of row | keyvalue; track col.key) {
+                                <td>{{ col.value }}</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @if (activeTab === 'league') {
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        @for (col of teamsByLeague[0] | keyvalue; track col.key) {
+                            <th>{{ col.key }}</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (row of teamsByLeague; track row) {
+                        <tr>
+                            @for (col of row | keyvalue; track col.key) {
+                                <td>{{ col.value }}</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @if (activeTab === 'charts') {
+        <div class="charts-container">
+            <div class="chart-box">
+                <h2>Teams by League</h2>
+                <canvas #leagueChart></canvas>
+            </div>
+            <div class="chart-box">
+                <h2>Teams by Division</h2>
+                <canvas #divisionChart></canvas>
+            </div>
+        </div>
+    }
+</div>
